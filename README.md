@@ -1,8 +1,8 @@
 # Doppel
 
-**Find duplicate and visually similar pictures.**
+**Find duplicate and visually similar pictures and videos.**
 
-Doppel is a desktop app for macOS, Windows and Linux. It scans a folder of photos and finds the copies, near-copies and burst shots that pile up over time, so you can review them side by side and move the extras to the Trash.
+Doppel is a desktop app for macOS, Windows and Linux. It scans a folder of photos and videos and finds the copies, near-copies and burst shots that pile up over time, so you can review them side by side and move the extras to the Trash.
 
 ![Doppel showing photo matches side by side](assets/screenshot.png)
 
@@ -15,12 +15,13 @@ Doppel sorts what it finds into three tabs:
 
 - **Identical**: files whose bytes are exactly the same, even when their names or folders differ.
 - **Same capture metadata**: photos with the same EXIF capture details (date and time, camera, lens), such as exported or re-saved copies of one shot.
-- **Visually similar**: images that look alike (resized, recompressed, lightly edited or near-identical shots), found with a perceptual hash. A slider sets how strict the match is.
+- **Visually similar**: photos and videos that look alike (resized, recompressed, lightly edited or near-identical clips), found from perceptual frame hashes. A slider sets how strict the match is.
 
 Other features:
 
 - Scans subfolders too (optional).
-- Supports JPEG, PNG, WebP, GIF, TIFF, AVIF, HEIC/HEIF and BMP.
+- Supports JPEG, PNG, WebP, GIF, TIFF, AVIF, HEIC/HEIF and BMP photos, plus MP4, MOV, AVI, MKV and many other common video formats.
+- Can compare any files superficially by exact filename and reported file size, even if their contents cannot be read.
 - Caches image hashes, so rescanning a large library takes much less time.
 - Moves files to the system Trash, never deletes them, and lets you **undo** while the file is still in the Trash.
 - Runs entirely on your computer. Your photos are never uploaded anywhere.
@@ -67,6 +68,8 @@ sudo apt install ./Doppel-*-linux-*.deb
 5. Use **Rescan** after you change the folder.
 
 To widen or narrow the **Visually similar** results, move the threshold slider. A lower value gives stricter matches.
+
+For a lightweight scan of files whose contents cannot be read, click **Metadata-only scan…** instead. Doppel compares every file by exact filename and reported byte size, without opening file contents or requesting previews. These are possible matches rather than proof of duplicate content. This is useful for synced cloud folders and for comparing file types that the regular scanner does not decode.
 
 ## Support
 
